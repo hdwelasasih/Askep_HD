@@ -558,4 +558,14 @@ function setTab(t){tab=t;document.querySelectorAll('#nv button').forEach(x=>x.cl
 document.querySelectorAll('#nv button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 q.oninput=()=>list();setTab('home');
 </script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');</script>
+<div id="lk" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(6,30,38,.85);align-items:center;justify-content:center;padding:24px">
+<div style="background:var(--card,#fff);padding:22px;border-radius:18px;width:100%;max-width:300px;text-align:center">
+<h3>Masukkan PIN</h3><input id="pn" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="f" style="text-align:center;letter-spacing:8px;font-size:22px">
+<p id="pm" style="min-height:1.2em;color:#c2364a"></p><button class="b o" id="px">Batal</button></div></div>
+<script>(function(){var buka=false,tujuan=null,pergi=0,lk=document.getElementById('lk'),pn=document.getElementById('pn'),pm=document.getElementById('pm');
+function tutup(){lk.style.display='none';pn.value='';pm.textContent=''}
+document.addEventListener('click',function(e){if(buka||lk.contains(e.target))return;var t=e.target.closest('button,a,summary,input,select,textarea,label,.ct,.it,[data-t],[data-k],[onclick]');if(!t)return;e.preventDefault();e.stopPropagation();tujuan=t;lk.style.display='flex';pn.focus()},true);
+pn.addEventListener('input',function(){if(pn.value.length<6){pm.textContent='';return}if(pn.value==='123456'){buka=true;tutup();if(tujuan){tujuan.click();tujuan=null}}else{pm.textContent='PIN salah';pn.value=''}});
+document.getElementById('px').onclick=tutup;
+document.addEventListener('visibilitychange',function(){if(document.hidden)pergi=Date.now();else if(pergi&&Date.now()-pergi>3600000)buka=false})})();</script>
 </body></html>
